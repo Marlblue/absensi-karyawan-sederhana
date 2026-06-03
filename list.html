@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta name="description" content="Halaman daftar absensi karyawan — lihat, sortir, edit, dan hapus data absensi">
+  <title>Daftar Absensi Karyawan — Admin Panel</title>
+
+  <!-- Backstrap/CoreUI CSS -->
+  <link rel="stylesheet" href="https://backstrap.net/vendors/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://backstrap.net/css/style.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="list.html">
+        <i class="fa fa-calendar-check-o"></i>
+        Absensi Karyawan
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="list.html">
+              <i class="fa fa-list"></i> Daftar Absensi
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="form.html">
+              <i class="fa fa-plus-circle"></i> Tambah Absensi
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="content-wrapper">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-wrapper" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="list.html"><i class="fa fa-home"></i> Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Daftar Absensi</li>
+      </ol>
+    </nav>
+
+    <!-- Table Card -->
+    <div class="card" id="tableCard">
+      <div class="card-header">
+        <h5><i class="fa fa-table" style="color: var(--primary); margin-right: 8px;"></i> Data Absensi Karyawan</h5>
+        <a href="form.html" class="btn btn-primary">
+          <i class="fa fa-plus"></i> Tambah Absensi
+        </a>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover" id="absensiTable">
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 50px;">No</th>
+                <th data-sort="nama">Nama <span class="sort-icon">▲▼</span></th>
+                <th class="hide-mobile">Alamat</th>
+                <th class="text-center">Jenis Kelamin</th>
+                <th class="text-center" data-sort="tanggalAbsen">Tanggal Absen <span class="sort-icon">▲▼</span></th>
+                <th class="text-center" data-sort="jamMasuk">Jam Masuk <span class="sort-icon">▲▼</span></th>
+                <th class="text-center" data-sort="jamKeluar">Jam Keluar <span class="sort-icon">▲▼</span></th>
+                <th class="text-center" style="width: 160px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Diisi oleh list.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div class="pagination-wrapper">
+        <span id="dataInfo">Memuat data...</span>
+        <nav aria-label="Pagination">
+          <ul class="pagination" id="pagination">
+            <!-- Diisi oleh list.js -->
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="https://backstrap.net/vendors/jquery/js/jquery.min.js"></script>
+  <script src="https://backstrap.net/vendors/popper.js/js/popper.min.js"></script>
+  <script src="https://backstrap.net/vendors/bootstrap/js/bootstrap.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/list.js"></script>
+
+</body>
+</html>
