@@ -6,10 +6,10 @@ Halaman admin sederhana untuk absensi karyawan menggunakan **Backstrap** UI fram
 
 ### Halaman List (`list.html`)
 - Tabel data absensi karyawan dengan kolom: No, Nama, Alamat, Jenis Kelamin, Tanggal Absen, Jam Masuk, Jam Keluar, Aksi
-- **Sort** ascending/descending pada kolom: Nama, Tanggal Absen, Jam Masuk, Jam Keluar
+- **Sort** ascending/descending pada kolom: Nama, Tanggal Absen, Jam Masuk, Jam Keluar (dilengkapi animasi ikon interaktif Tabler Icons)
 - **Pagination** — 5 data per halaman dengan navigasi prev/next/nomor halaman
 - Tombol **Edit** dan **Delete** di setiap baris
-- **Badge** warna berbeda untuk Laki-laki dan Perempuan
+- Desain antarmuka (UI/UX) premium yang bersih dan modern dengan font Inter
 - 15 data dummy otomatis di-seed saat pertama kali dibuka
 
 ### Halaman Form (`form.html`)

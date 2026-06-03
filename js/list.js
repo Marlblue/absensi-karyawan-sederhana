@@ -72,7 +72,7 @@ const sortData = () => {
 };
 
 /**
- * Update ikon sort (▲▼) pada header kolom
+ * Update ikon sort pada header kolom
  */
 const updateSortIcons = () => {
   document.querySelectorAll('th[data-sort]').forEach((th) => {
@@ -81,10 +81,14 @@ const updateSortIcons = () => {
     if (!icon) return;
 
     if (column === sortColumn) {
-      icon.textContent = sortDirection === 'asc' ? ' ▲' : ' ▼';
+      icon.className = sortDirection === 'asc' ? 'ti ti-chevron-up sort-icon' : 'ti ti-chevron-down sort-icon';
+      icon.style.opacity = '1';
+      icon.style.color = 'var(--primary)';
       th.classList.add('active-sort');
     } else {
-      icon.textContent = ' ▲▼';
+      icon.className = 'ti ti-selector sort-icon';
+      icon.style.opacity = '.4';
+      icon.style.color = '';
       th.classList.remove('active-sort');
     }
   });
@@ -122,7 +126,6 @@ const renderTable = () => {
   tbody.innerHTML = pageData
     .map((item, index) => {
       const no = start + index + 1;
-      const badgeClass = item.jenisKelamin === 'Laki-laki' ? 'badge-primary' : 'badge-pink';
 
       // Format tanggal ke format Indonesia
       const tglParts = item.tanggalAbsen.split('-');
@@ -137,14 +140,10 @@ const renderTable = () => {
           <td class="text-center">${no}</td>
           <td><strong>${escapeHtml(item.nama)}</strong></td>
           <td>${escapeHtml(item.alamat)}</td>
-          <td class="text-center">
-            <span class="badge ${badgeClass}">
-              ${item.jenisKelamin}
-            </span>
-          </td>
+          <td class="text-center">${item.jenisKelamin}</td>
           <td class="text-center">${tglFormatted}</td>
-          <td class="text-center"><span class="time-badge time-masuk">${item.jamMasuk}</span></td>
-          <td class="text-center"><span class="time-badge time-keluar">${item.jamKeluar}</span></td>
+          <td class="text-center">${item.jamMasuk}</td>
+          <td class="text-center">${item.jamKeluar}</td>
           <td class="text-center action-buttons">
             <a href="form.html?id=${item.id}" class="btn btn-sm btn-warning" title="Edit">
               Edit
