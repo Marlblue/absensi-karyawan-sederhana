@@ -17,9 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setupAddMode();
   }
 
-  // Set max tanggal = hari ini (tidak boleh masa depan)
-  const today = new Date().toISOString().split('T')[0];
-  document.getElementById('tanggalAbsen').setAttribute('max', today);
+  // Set min & max tanggal di elemen HTML
+  const dateInput = document.getElementById('tanggalAbsen');
+  const todayStr = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('max', todayStr); // Max hari ini
+  dateInput.setAttribute('min', '2026-01-01'); // Min awal tahun 2026
 
   // Pasang event listener
   document.getElementById('absensiForm').addEventListener('submit', handleSubmit);
@@ -44,6 +46,12 @@ const setupAddMode = () => {
   document.getElementById('formSubtitle').textContent = 'Isi data absensi karyawan di bawah ini';
   document.getElementById('btnSubmit').innerHTML = 'Simpan';
   document.getElementById('breadcrumbActive').textContent = 'Tambah Absensi';
+  
+  // Set default tanggal absen = hari ini (jika tahun 2026)
+  const today = new Date();
+  if (today.getFullYear() === 2026) {
+    document.getElementById('tanggalAbsen').value = today.toISOString().split('T')[0];
+  }
 };
 
 /**
@@ -54,8 +62,14 @@ const setupEditMode = (id) => {
   const data = getById(id);
 
   if (!data) {
-    alert('Data tidak ditemukan!');
-    window.location.href = 'list.html';
+    Swal.fire({
+      title: 'Error!',
+      text: 'Data tidak ditemukan!',
+      icon: 'error',
+      confirmButtonColor: '#4f46e5'
+    }).then(() => {
+      window.location.href = 'list.html';
+    });
     return;
   }
 
@@ -119,11 +133,19 @@ const validateForm = () => {
     isValid = false;
   } else {
     const selectedDate = new Date(tanggalAbsen);
-    const today = new Date();
-    today.setHours(23, 59, 59, 999);
-    if (selectedDate > today) {
-      showFieldError('tanggalAbsen', 'Tanggal absen tidak boleh di masa depan');
+    if (selectedDate.getFullYear() !== 2026) {
+      showFieldError('tanggalAbsen', 'Tahun absen harus 2026');
       isValid = false;
+    } else {
+      const today = new Date();
+      today.setHours(23, 59, 59, 999);
+      if (selectedDate > today) {
+        showFieldError('tanggalAbsen', 'Tanggal absen tidak boleh di masa depan');
+        isValid = false;
+      } else if (selectedDate.getDay() === 0 || selectedDate.getDay() === 6) { // 0 = Minggu, 6 = Sabtu
+        showFieldError('tanggalAbsen', 'Absen tidak berlaku pada hari libur (Sabtu/Minggu)');
+        isValid = false;
+      }
     }
   }
 
@@ -137,9 +159,26 @@ const validateForm = () => {
   if (!jamKeluar) {
     showFieldError('jamKeluar', 'Jam keluar wajib diisi');
     isValid = false;
-  } else if (jamMasuk && jamKeluar && jamKeluar <= jamMasuk) {
-    showFieldError('jamKeluar', 'Jam keluar harus lebih dari jam masuk');
-    isValid = false;
+  }
+
+  // Validasi logika Jam Masuk & Keluar jika keduanya terisi
+  if (jamMasuk && jamKeluar) {
+    if (jamKeluar <= jamMasuk) {
+      showFieldError('jamKeluar', 'Jam keluar harus lebih dari jam masuk');
+      isValid = false;
+    } else {
+      // Cek selisih minimal 8 jam
+      const masukParts = jamMasuk.split(':');
+      const keluarParts = jamKeluar.split(':');
+      const masukMins = parseInt(masukParts[0]) * 60 + parseInt(masukParts[1]);
+      const keluarMins = parseInt(keluarParts[0]) * 60 + parseInt(keluarParts[1]);
+
+      const diffMins = keluarMins - masukMins;
+      if (diffMins < 8 * 60) {
+        showFieldError('jamKeluar', 'Total jam kerja minimal 8 jam');
+        isValid = false;
+      }
+    }
   }
 
   return isValid;

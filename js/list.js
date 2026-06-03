@@ -8,6 +8,7 @@ let currentPage = 1;
 const perPage = 5;
 let sortColumn = 'createdAt';
 let sortDirection = 'desc'; // 'asc' | 'desc'
+let searchQuery = '';
 let filteredData = [];
 
 // ============ INIT ============
@@ -21,13 +22,25 @@ document.addEventListener('DOMContentLoaded', () => {
       handleSort(column);
     });
   });
+
+  // Event listener untuk search input
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      currentPage = 1; // reset ke halaman pertama tiap kali search
+      loadAndRender();
+    });
+  }
 });
 
 /**
  * Load data dan render tabel + pagination
  */
 const loadAndRender = () => {
-  filteredData = getAllData();
+  filteredData = getAllData().filter(item => 
+    item.nama.toLowerCase().includes(searchQuery.toLowerCase())
+  );
   sortData();
   renderTable();
   renderPagination();
@@ -139,7 +152,7 @@ const renderTable = () => {
         <tr>
           <td class="text-center">${no}</td>
           <td><strong>${escapeHtml(item.nama)}</strong></td>
-          <td>${escapeHtml(item.alamat)}</td>
+          <td class="hide-mobile">${escapeHtml(item.alamat)}</td>
           <td class="text-center">${item.jenisKelamin}</td>
           <td class="text-center">${tglFormatted}</td>
           <td class="text-center">${item.jamMasuk}</td>
@@ -247,21 +260,31 @@ const handleDelete = (id) => {
   const record = getById(id);
   if (!record) return;
 
-  const confirmed = confirm(`Apakah Anda yakin ingin menghapus data absensi atas nama "${record.nama}"?`);
-  if (!confirmed) return;
+  Swal.fire({
+    title: 'Hapus Data?',
+    text: `Anda yakin ingin menghapus data absensi atas nama "${record.nama}"?`,
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#ef4444',
+    cancelButtonColor: '#64748b',
+    confirmButtonText: 'Ya, Hapus!',
+    cancelButtonText: 'Batal'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      deleteData(id);
 
-  deleteData(id);
+      // Jika halaman sekarang kosong setelah delete, mundur 1 halaman
+      const totalPages = Math.ceil(getAllData().length / perPage);
+      if (currentPage > totalPages && totalPages > 0) {
+        currentPage = totalPages;
+      }
 
-  // Jika halaman sekarang kosong setelah delete, mundur 1 halaman
-  const totalPages = Math.ceil(getAllData().length / perPage);
-  if (currentPage > totalPages && totalPages > 0) {
-    currentPage = totalPages;
-  }
+      loadAndRender();
 
-  loadAndRender();
-
-  // Tampilkan notifikasi sukses
-  showToast(`Data absensi "${record.nama}" berhasil dihapus.`);
+      // Tampilkan notifikasi sukses
+      showToast(`Data absensi "${record.nama}" berhasil dihapus.`);
+    }
+  });
 };
 
 // ============ UTILS ============
@@ -282,23 +305,17 @@ const escapeHtml = (str) => {
  * @param {string} message - Pesan yang ditampilkan
  */
 const showToast = (message) => {
-  // Hapus toast lama jika ada
-  const existing = document.querySelector('.toast-notification');
-  if (existing) existing.remove();
-
-  const toast = document.createElement('div');
-  toast.className = 'toast-notification';
-  toast.innerHTML = message;
-  document.body.appendChild(toast);
-
-  // Trigger animation
-  requestAnimationFrame(() => {
-    toast.classList.add('show');
+  Swal.fire({
+    toast: true,
+    position: 'bottom-end',
+    icon: 'success',
+    title: message,
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+      toast.addEventListener('mouseenter', Swal.stopTimer);
+      toast.addEventListener('mouseleave', Swal.resumeTimer);
+    }
   });
-
-  // Auto-remove setelah 3 detik
-  setTimeout(() => {
-    toast.classList.remove('show');
-    setTimeout(() => toast.remove(), 300);
-  }, 3000);
 };

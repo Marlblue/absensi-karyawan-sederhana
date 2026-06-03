@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
@@ -10,19 +11,22 @@
   <link rel="stylesheet" href="https://backstrap.net/css/style.css">
   <!-- Tabler Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/custom.css">
 </head>
+
 <body>
 
   <!-- ============ NAVBAR ============ -->
-  <nav class="navbar navbar-expand-lg navbar-dark">
+  <nav class="navbar navbar-expand-lg navbar-light">
     <div class="container">
       <a class="navbar-brand" href="list.html">
         Absensi Karyawan
       </a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
@@ -57,9 +61,16 @@
     <div class="card" id="tableCard">
       <div class="card-header">
         <h5>Data Absensi Karyawan</h5>
-        <a href="form.html" class="btn btn-primary">
-          Tambah Absensi
-        </a>
+        <div class="header-actions">
+          <div class="search-box">
+            <i class="ti ti-search search-icon"></i>
+            <input type="text" id="searchInput" class="form-control" placeholder="Cari nama karyawan..."
+              autocomplete="off">
+          </div>
+          <a href="form.html" class="btn btn-primary">
+            Tambah Absensi
+          </a>
+        </div>
       </div>
 
       <div class="card-body p-0">
@@ -68,12 +79,16 @@
             <thead>
               <tr>
                 <th class="text-center" style="width: 50px;">No</th>
-                <th data-sort="nama">Nama <i class="ti ti-selector sort-icon" style="font-size:14px;opacity:.4;"></i></th>
+                <th data-sort="nama">Nama <i class="ti ti-selector sort-icon" style="font-size:14px;opacity:.4;"></i>
+                </th>
                 <th class="hide-mobile">Alamat</th>
                 <th class="text-center">Jenis Kelamin</th>
-                <th class="text-center" data-sort="tanggalAbsen">Tanggal Absen <i class="ti ti-selector sort-icon" style="font-size:14px;opacity:.4;"></i></th>
-                <th class="text-center" data-sort="jamMasuk">Jam Masuk <i class="ti ti-selector sort-icon" style="font-size:14px;opacity:.4;"></i></th>
-                <th class="text-center" data-sort="jamKeluar">Jam Keluar <i class="ti ti-selector sort-icon" style="font-size:14px;opacity:.4;"></i></th>
+                <th class="text-center" data-sort="tanggalAbsen">Tanggal Absen <i class="ti ti-selector sort-icon"
+                    style="font-size:14px;opacity:.4;"></i></th>
+                <th class="text-center" data-sort="jamMasuk">Jam Masuk <i class="ti ti-selector sort-icon"
+                    style="font-size:14px;opacity:.4;"></i></th>
+                <th class="text-center" data-sort="jamKeluar">Jam Keluar <i class="ti ti-selector sort-icon"
+                    style="font-size:14px;opacity:.4;"></i></th>
                 <th class="text-center" style="width: 160px;">Aksi</th>
               </tr>
             </thead>
@@ -97,6 +112,12 @@
 
   </div>
 
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>© 2026 Absensi Karyawan</span>
+    <span>Technical Test — Frontend Developer Internship</span>
+  </footer>
+
   <!-- ============ SCRIPTS ============ -->
   <script src="https://backstrap.net/vendors/jquery/js/jquery.min.js"></script>
   <script src="https://backstrap.net/vendors/popper.js/js/popper.min.js"></script>
@@ -105,4 +126,5 @@
   <script src="js/list.js"></script>
 
 </body>
+
 </html>

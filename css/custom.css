@@ -85,6 +85,16 @@ body {
   background: var(--primary-light);
 }
 
+.navbar-toggler {
+  border: none !important;
+  padding: 0.25rem 0.5rem !important;
+}
+
+.navbar-toggler:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 /* ============ BREADCRUMB ============ */
 .breadcrumb-wrapper {
   background: transparent;
@@ -154,6 +164,33 @@ body {
   letter-spacing: -0.01em;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  width: 250px;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.search-box .form-control {
+  padding-left: 2.25rem;
+  height: 38px !important;
+  font-size: 0.85rem;
+}
+
 .card-body {
   padding: 0;
 }
@@ -217,6 +254,10 @@ body {
   border-bottom: 1px solid #f1f5f9;
   font-size: 0.9rem;
   color: var(--text-main);
+}
+
+.table tbody td.text-center {
+  white-space: nowrap;
 }
 
 .table tbody tr {
@@ -513,8 +554,37 @@ select.form-control {
   opacity: 1;
 }
 
+/* ============ FOOTER ============ */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  border-top: 1px solid var(--border-color);
+  background: var(--card-bg);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 768px) {
+  .navbar-collapse {
+    background: var(--card-bg);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    margin-top: 1rem;
+    border: 1px solid var(--border-color);
+  }
+
+  .navbar .nav-link {
+    display: block;
+    width: 100%;
+    margin: 4px 0;
+  }
+
   .content-wrapper {
     padding: 1rem;
   }
@@ -522,6 +592,16 @@ select.form-control {
   .card-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    width: 100%;
   }
   
   .card-header .btn {
@@ -532,6 +612,15 @@ select.form-control {
     flex-direction: column;
     gap: 1rem;
     text-align: center;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .table tbody td {
+    white-space: nowrap;
   }
 
   .form-card {
@@ -545,11 +634,29 @@ select.form-control {
   .form-actions .btn {
     width: 100%;
   }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 1.25rem 1rem;
+  }
 }
 
 @media (max-width: 576px) {
   .hide-mobile {
     display: none !important;
+  }
+  
+  /* Make table padding smaller on very small screens to fit more data */
+  .table thead th {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.7rem;
+  }
+  
+  .table tbody td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
   }
 }
 

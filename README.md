@@ -1,15 +1,16 @@
 # Absensi Karyawan Sederhana
 
-Halaman admin sederhana untuk absensi karyawan menggunakan **Backstrap** UI framework.
+Halaman admin sederhana untuk absensi karyawan menggunakan **Backstrap** UI framework — dengan desain UI/UX premium yang dikustomisasi secara menyeluruh.
 
 ## 🚀 Fitur
 
 ### Halaman List (`list.html`)
 - Tabel data absensi karyawan dengan kolom: No, Nama, Alamat, Jenis Kelamin, Tanggal Absen, Jam Masuk, Jam Keluar, Aksi
-- **Sort** ascending/descending pada kolom: Nama, Tanggal Absen, Jam Masuk, Jam Keluar (dilengkapi animasi ikon interaktif Tabler Icons)
+- **Search** — Pencarian nama karyawan secara real-time (live filtering)
+- **Sort** ascending/descending pada kolom: Nama, Tanggal Absen, Jam Masuk, Jam Keluar (dilengkapi ikon interaktif Tabler Icons)
 - **Pagination** — 5 data per halaman dengan navigasi prev/next/nomor halaman
-- Tombol **Edit** dan **Delete** di setiap baris
-- Desain antarmuka (UI/UX) premium yang bersih dan modern dengan font Inter
+- **Delete** dengan konfirmasi modal SweetAlert2
+- **Toast notification** setelah berhasil menghapus data
 - 15 data dummy otomatis di-seed saat pertama kali dibuka
 
 ### Halaman Form (`form.html`)
@@ -19,31 +20,44 @@ Halaman admin sederhana untuk absensi karyawan menggunakan **Backstrap** UI fram
   - Nama: wajib diisi, minimal 3 karakter
   - Alamat: wajib diisi
   - Jenis Kelamin: wajib dipilih
-  - Tanggal Absen: wajib diisi, tidak boleh masa depan
+  - Tanggal Absen: wajib diisi, **harus tahun 2026**, tidak boleh masa depan
   - Jam Masuk: wajib diisi
-  - Jam Keluar: wajib diisi, harus lebih dari Jam Masuk
-- Pesan error validasi di bawah field yang salah
+  - Jam Keluar: wajib diisi, harus lebih dari Jam Masuk, **minimal 8 jam kerja**
+- Pesan error validasi real-time di bawah setiap field
+- Scroll otomatis ke error pertama saat submit gagal
+
+### Desain UI/UX
+- Font modern **Inter** (Google Fonts)
+- Glassmorphism navbar (semi-transparan + backdrop blur)
+- Card dengan rounded corners (16px) dan soft shadow
+- Micro-animations: hover effects, focus glow, fade-in transitions
+- Responsive layout untuk desktop & mobile
+- **SweetAlert2** untuk konfirmasi & notifikasi (mengganti alert/confirm bawaan browser)
 
 ## 🛠️ Teknologi
 
-- **Backstrap** (https://backstrap.net/) — Bootstrap 4 Admin Template
-- **HTML5, CSS3, Vanilla JavaScript**
-- **localStorage** — Simulasi database di browser
-- Tidak memerlukan backend
+| Teknologi | Keterangan |
+|-----------|------------|
+| **Backstrap** | Bootstrap 4 Admin Template ([backstrap.net](https://backstrap.net/)) |
+| **HTML5, CSS3, Vanilla JS** | Tidak menggunakan framework JS |
+| **localStorage** | Simulasi database di browser |
+| **SweetAlert2** | Modal & toast notification |
+| **Tabler Icons** | Ikon SVG modern untuk sort indicator |
+| **Google Fonts (Inter)** | Tipografi premium |
 
 ## 📁 Struktur File
 
 ```
 project/
 ├── index.html          ← Redirect ke halaman list
-├── list.html           ← Halaman daftar absensi
-├── form.html           ← Halaman input / edit absensi
+├── list.html           ← Halaman daftar absensi (Search, Sort, Pagination, Delete)
+├── form.html           ← Halaman input / edit absensi (Validasi lengkap)
 ├── js/
-│   ├── data.js         ← CRUD logic + localStorage
-│   ├── list.js         ← Logic untuk halaman list
-│   └── form.js         ← Logic untuk halaman form
+│   ├── data.js         ← CRUD logic + localStorage + seed data
+│   ├── list.js         ← Render tabel, search, sort, pagination, delete
+│   └── form.js         ← Validasi form, mode tambah/edit
 ├── css/
-│   └── custom.css      ← Override style
+│   └── custom.css      ← Custom design system (variables, components, responsive)
 └── README.md
 ```
 
@@ -53,13 +67,7 @@ project/
 2. Buka file `index.html` atau `list.html` langsung di browser
 3. Tidak perlu instalasi apapun — langsung jalan!
 
-> **Catatan:** Memerlukan koneksi internet untuk memuat CSS dan JS dari CDN Backstrap.
-
-## 📸 Preview
-
-- Halaman list menampilkan tabel absensi karyawan yang bisa di-sort dan di-paginasi
-- Halaman form untuk input/edit data absensi dengan validasi lengkap
-- Data tersimpan di **localStorage** browser
+> **Catatan:** Memerlukan koneksi internet untuk memuat CSS dan JS dari CDN (Backstrap, SweetAlert2, Tabler Icons, Google Fonts).
 
 ## 📝 Lisensi
 
