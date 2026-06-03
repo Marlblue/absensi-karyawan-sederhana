@@ -112,7 +112,6 @@ const renderTable = () => {
     tbody.innerHTML = `
       <tr>
         <td colspan="8" class="text-center py-4" style="color: #6c757d;">
-          <i class="fa fa-inbox" style="font-size: 2rem; display:block; margin-bottom: 8px;"></i>
           Belum ada data absensi. Klik <strong>"Tambah Absensi"</strong> untuk menambahkan.
         </td>
       </tr>
@@ -124,7 +123,6 @@ const renderTable = () => {
     .map((item, index) => {
       const no = start + index + 1;
       const badgeClass = item.jenisKelamin === 'Laki-laki' ? 'badge-primary' : 'badge-pink';
-      const badgeIcon = item.jenisKelamin === 'Laki-laki' ? 'fa-mars' : 'fa-venus';
 
       // Format tanggal ke format Indonesia
       const tglParts = item.tanggalAbsen.split('-');
@@ -141,7 +139,7 @@ const renderTable = () => {
           <td>${escapeHtml(item.alamat)}</td>
           <td class="text-center">
             <span class="badge ${badgeClass}">
-              <i class="fa ${badgeIcon}"></i> ${item.jenisKelamin}
+              ${item.jenisKelamin}
             </span>
           </td>
           <td class="text-center">${tglFormatted}</td>
@@ -149,10 +147,10 @@ const renderTable = () => {
           <td class="text-center"><span class="time-badge time-keluar">${item.jamKeluar}</span></td>
           <td class="text-center action-buttons">
             <a href="form.html?id=${item.id}" class="btn btn-sm btn-warning" title="Edit">
-              <i class="fa fa-pencil"></i> Edit
+              Edit
             </a>
             <button class="btn btn-sm btn-danger" onclick="handleDelete('${item.id}')" title="Hapus">
-              <i class="fa fa-trash"></i> Hapus
+              Hapus
             </button>
           </td>
         </tr>
@@ -291,7 +289,7 @@ const showToast = (message) => {
 
   const toast = document.createElement('div');
   toast.className = 'toast-notification';
-  toast.innerHTML = `<i class="fa fa-check-circle"></i> ${message}`;
+  toast.innerHTML = message;
   document.body.appendChild(toast);
 
   // Trigger animation

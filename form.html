@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
@@ -7,34 +8,33 @@
   <title>Form Absensi — Admin Panel</title>
 
   <!-- Backstrap/CoreUI CSS -->
-  <link rel="stylesheet" href="https://backstrap.net/vendors/font-awesome/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://backstrap.net/css/style.css">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/custom.css">
 </head>
+
 <body>
 
   <!-- ============ NAVBAR ============ -->
   <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
       <a class="navbar-brand" href="list.html">
-        <i class="fa fa-calendar-check-o"></i>
         Absensi Karyawan
       </a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto">
           <li class="nav-item">
             <a class="nav-link" href="list.html">
-              <i class="fa fa-list"></i> Daftar Absensi
+              Daftar Absensi
             </a>
           </li>
           <li class="nav-item">
             <a class="nav-link active" href="form.html">
-              <i class="fa fa-plus-circle"></i> Tambah Absensi
+              Tambah Absensi
             </a>
           </li>
         </ul>
@@ -48,7 +48,7 @@
     <!-- Breadcrumb -->
     <nav class="breadcrumb-wrapper" aria-label="breadcrumb">
       <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="list.html"><i class="fa fa-home"></i> Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="list.html">Dashboard</a></li>
         <li class="breadcrumb-item"><a href="list.html">Daftar Absensi</a></li>
         <li class="breadcrumb-item active" aria-current="page" id="breadcrumbActive">Tambah Absensi</li>
       </ol>
@@ -57,9 +57,6 @@
     <!-- Form Card -->
     <div class="card form-card">
       <div class="form-header">
-        <div class="form-icon">
-          <i class="fa fa-user-plus"></i>
-        </div>
         <h4 id="formTitle">Tambah Absensi Baru</h4>
         <p id="formSubtitle">Isi data absensi karyawan di bawah ini</p>
       </div>
@@ -69,19 +66,19 @@
 
           <!-- Section: Data Karyawan -->
           <div class="form-section-title">
-            <i class="fa fa-user"></i> Data Karyawan
+            Data Karyawan
           </div>
 
           <div class="form-group">
             <label for="nama">Nama Lengkap <span class="required">*</span></label>
-            <input type="text" class="form-control" id="nama" name="nama"
-                   placeholder="Masukkan nama lengkap karyawan" autocomplete="off">
+            <input type="text" class="form-control" id="nama" name="nama" placeholder="Masukkan nama lengkap karyawan"
+              autocomplete="off">
           </div>
 
           <div class="form-group">
             <label for="alamat">Alamat <span class="required">*</span></label>
             <textarea class="form-control" id="alamat" name="alamat" rows="3"
-                      placeholder="Masukkan alamat lengkap karyawan"></textarea>
+              placeholder="Masukkan alamat lengkap karyawan"></textarea>
           </div>
 
           <div class="form-group">
@@ -95,7 +92,7 @@
 
           <!-- Section: Data Absensi -->
           <div class="form-section-title" style="margin-top: 1.5rem;">
-            <i class="fa fa-clock-o"></i> Data Absensi
+            Data Absensi
           </div>
 
           <div class="form-group">
@@ -121,10 +118,10 @@
           <!-- Form Actions -->
           <div class="form-actions">
             <button type="button" class="btn btn-secondary" id="btnBatal">
-              <i class="fa fa-arrow-left"></i> Batal
+              Batal
             </button>
             <button type="submit" class="btn btn-primary" id="btnSubmit">
-              <i class="fa fa-save"></i> Simpan
+              Simpan
             </button>
           </div>
 
@@ -142,4 +139,5 @@
   <script src="js/form.js"></script>
 
 </body>
+
 </html>

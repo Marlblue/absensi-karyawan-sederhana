@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const setupAddMode = () => {
   document.getElementById('formTitle').textContent = 'Tambah Absensi Baru';
   document.getElementById('formSubtitle').textContent = 'Isi data absensi karyawan di bawah ini';
-  document.getElementById('btnSubmit').innerHTML = '<i class="fa fa-save"></i> Simpan';
+  document.getElementById('btnSubmit').innerHTML = 'Simpan';
   document.getElementById('breadcrumbActive').textContent = 'Tambah Absensi';
 };
 
@@ -61,7 +61,7 @@ const setupEditMode = (id) => {
 
   document.getElementById('formTitle').textContent = 'Edit Data Absensi';
   document.getElementById('formSubtitle').textContent = `Mengubah data absensi: ${data.nama}`;
-  document.getElementById('btnSubmit').innerHTML = '<i class="fa fa-check"></i> Update';
+  document.getElementById('btnSubmit').innerHTML = 'Update';
   document.getElementById('breadcrumbActive').textContent = 'Edit Absensi';
 
   // Isi form dengan data yang ada
